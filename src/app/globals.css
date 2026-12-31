@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --os-bg: #050607;
+  --os-surface: #0a0d11;
+  --os-panel: #0f141a;
+  --os-elevated: #141b23;
+  --os-border: #1e2630;
+  --os-border-strong: #2d3948;
+  --os-text: #eceff2;
+  --os-text-dim: #9aa5b1;
+  --os-text-muted: #5c6875;
+  --os-cyan: #00e5c3;
+  --os-cyan-dim: rgba(0, 229, 195, 0.14);
+  --os-amber: #f5a623;
+  --os-amber-dim: rgba(245, 166, 35, 0.14);
+  --os-coral: #ff4d5a;
+  --os-coral-dim: rgba(255, 77, 90, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-os-bg: var(--os-bg);
+  --color-os-surface: var(--os-surface);
+  --color-os-panel: var(--os-panel);
+  --color-os-elevated: var(--os-elevated);
+  --color-os-border: var(--os-border);
+  --color-os-border-strong: var(--os-border-strong);
+  --color-os-text: var(--os-text);
+  --color-os-text-dim: var(--os-text-dim);
+  --color-os-text-muted: var(--os-text-muted);
+  --color-os-cyan: var(--os-cyan);
+  --color-os-amber: var(--os-amber);
+  --color-os-coral: var(--os-coral);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--os-bg);
+  color: var(--os-text);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--os-bg);
+  color: var(--os-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(0, 229, 195, 0.28);
+  color: #ffffff;
+}
+
+/* Custom precision scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050607;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232d39;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5c3;
+}
+
+/* Subtle tactical grid */
+.os-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(30, 38, 48, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 38, 48, 0.32) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Very light CRT scanlines — toggled with fxEnabled */
+.os-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Technical corner brackets */
+.os-frame {
+  position: relative;
+  border: 1px solid var(--os-border);
+  background: rgba(10, 13, 17, 0.88);
+}
+
+.os-frame::before,
+.os-frame::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.os-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--os-cyan);
+  border-left: 2px solid var(--os-cyan);
+}
+
+.os-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--os-cyan);
+  border-right: 2px solid var(--os-cyan);
+}
+
+/* Subtle selective glitch animation */
+@keyframes os-glitch-clip {
+  0% {
+    clip-path: inset(80% 0 0 0);
+    transform: translate(-1px, 0);
+  }
+  20% {
+    clip-path: inset(15% 0 65% 0);
+    transform: translate(1px, 0);
+  }
+  40% {
+    clip-path: inset(48% 0 32% 0);
+    transform: translate(-1px, 0);
+  }
+  60% {
+    clip-path: inset(70% 0 12% 0);
+    transform: translate(1px, 0);
+  }
+  80% {
+    clip-path: inset(5% 0 82% 0);
+    transform: translate(0, 0);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0, 0);
+  }
+}
+
+.os-glitch-hover:hover .os-glitch-layer {
+  animation: os-glitch-clip 420ms steps(2, end) 1;
+  opacity: 0.7;
+}
+
+@keyframes os-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+}
+
+.os-live-dot {
+  animation: os-pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes os-marquee-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.os-flow-line {
+  animation: os-marquee-dash 1.2s linear infinite;
+}
+
+/* Custom cursor only on desktop fine pointers when enabled */
+@media (pointer: fine) {
+  body.os-custom-cursor,
+  body.os-custom-cursor a,
+  body.os-custom-cursor button,
+  body.os-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .os-flow-line,
+  .os-live-dot,
+  .os-glitch-hover:hover .os-glitch-layer {
+    animation: none !important;
+  }
 }
